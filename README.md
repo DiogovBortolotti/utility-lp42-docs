@@ -1,4 +1,4 @@
-# Documentação — Elgin L42PRO FULL
+# Documentação — Utility LP42
 
 Documentação pública do projeto de aplicativo e utilitários para a impressora **Elgin L42PRO FULL** no Linux, com compartilhamento para Windows e outras máquinas Linux.
 

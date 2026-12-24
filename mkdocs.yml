@@ -1,5 +1,5 @@
-site_name: Elgin L42PRO FULL — Documentação
-site_description: Aplicativo elgin (CLI + GUI) e instalação da impressora no Linux e no Windows
+site_name: Utility LP42 — Documentação
+site_description: Utility LP42 (CLI + GUI) para a impressora Elgin L42PRO FULL no Linux e no Windows
 docs_dir: docs
 site_dir: site
 use_directory_urls: true

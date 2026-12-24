@@ -1,4 +1,4 @@
-# Elgin L42PRO FULL — Documentação
+# Utility LP42 — Documentação
 
 > **Projeto independente:** este repositório não é oficial da Elgin e não possui vínculo com a Elgin S.A. As marcas Elgin e L42PRO FULL pertencem aos seus titulares.
 

@@ -580,6 +580,10 @@ Instalar (a tela faz isso pelo botão **"Instalar driver oficial"**, na aba
 sudo ./scripts/instalacao/instalar_driver.sh --criar-fila
 ```
 
+O serial usado no URI USB (`usb://ELGIN/L42PRO%20FULL?serial=...`) é lido
+automaticamente do dispositivo; os exemplos acima mostram o serial de uma
+unidade específica.
+
 Depois, para imprimir de outro programa:
 
 ```bash
@@ -830,12 +834,14 @@ simular o envio em dry-run e aplicar com backup automático e confirmação.
 O `backup` lê a identidade, o status, a versão e as 36 chaves de
 configuração. No `--apply` ele é criado automaticamente e o flash é
 recusado se o pacote for mais antigo que o firmware instalado
-(`--allow-downgrade` libera) ou se o dispositivo tiver o serial da
-impressora real (`--allow-real-device` libera).
+(`--allow-downgrade` libera) ou se o dispositivo for uma impressora real
+(`--allow-real-device` libera). O serial é lido do próprio dispositivo;
+apenas o emulador de teste (serial com prefixo `EMU`) é liberado sem
+confirmação.
 
 > **Cuidado**: `--apply` reescreve o firmware da impressora e ela reinicia.
-> Por isso o `flash` é *dry-run* por padrão, e o cliente recusa o
-> equipamento com o serial `201500000001` sem `--allow-real-device`.
+> Por isso o `flash` é *dry-run* por padrão, e o cliente recusa qualquer
+> impressora real sem `--allow-real-device`.
 
 ## Estrutura do projeto
 

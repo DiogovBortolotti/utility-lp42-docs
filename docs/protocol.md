@@ -292,7 +292,7 @@ grava isso em JSON; com `--firmware` ele também copia o `.ext4` e registra
 o SHA-256. O `flash --apply` cria o backup sozinho e **recusa downgrade**:
 o pacote `V10.01.70D` é mais antigo que o `V10.02.90D` instalado na
 impressora usada nos testes, então é preciso `--allow-downgrade` para
-seguir. A trava do serial da impressora real continua ativa
+seguir. A trava de segurança para impressoras reais continua ativa
 (`--allow-real-device`).
 
 Atenção: o gadget do kernel renumera o endpoint OUT de `0x01` para `0x02`

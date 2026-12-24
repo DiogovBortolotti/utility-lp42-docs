@@ -1,0 +1,142 @@
+L42PRO Tools 4.0.0 - Driver + Utility LP42 para Linux
+================================================
+
+Conteudo desta pasta (dist/):
+  - Instalar L42PRO FULL.desktop       -> atalho que instala tudo (use este)
+  - Instalar driver L42PRO.desktop     -> instala/reinstala so o driver oficial + fila l42pro
+  - Diagnosticar Utility LP42.desktop  -> mostra por que o utilitario nao abre
+  - Reparar Utility LP42.desktop       -> corrige atalhos e dependencias do utilitario
+  - Desinstalar Utility LP42.desktop   -> remove utilitario, driver e atalhos (preserva config)
+  - instalar_l42pro_mint.sh            -> instalador unico, autocontido e offline
+  - instalar_linux.sh                  -> instalador manual (usa deps/ + o .deb)
+  - instalar_driver.sh / remover_driver.sh -> driver oficial (PPD + filtro + fila)
+  - l42pro-tools_4.0.0_mint_amd64.deb    -> Linux Mint 21/22
+  - l42pro-tools_4.0.0_debian_amd64.deb  -> Debian 12/13
+  - l42pro-tools_4.0.0.tar.gz            -> fontes/compactado
+  - vendor/elgin-driver/                 -> driver oficial offline (para o atalho do driver)
+  - deps/                                 -> dependencias offline (5 .deb)
+  - LEIA-ME.txt                           -> este arquivo
+
+
+INSTALACAO RAPIDA (Linux Mint ou Debian)
+----------------------------------------
+1. Instalacao unica e 100% OFFLINE (driver + utilitario + servico + rede):
+   De duplo clique em "Instalar L42PRO FULL.desktop"
+   ou execute:
+     bash instalar_l42pro_mint.sh
+
+   O instalador autocontido ja traz as dependencias (python3-tk,
+   python3-usb, libtk8.6, blt), o driver oficial Elgin e o utilitario.
+   Nao usa apt-get/apt update; funciona sem internet.
+
+   O mesmo pacote .deb instala driver + utilitario juntos:
+     - PPD:    /usr/share/cups/model/elgin/l42profull.ppd
+     - Filtro: /usr/lib/cups/filter/raster-zpl
+     - Fila:   l42pro (CUPS)
+     - Menu/atalho: Utility LP42 (Exec=l42-gui)
+   e configura udev, servico do usuario (watcher) e rede (fila CUPS,
+   backend USB, portas 9100 e 631).
+
+2. Instalacao manual (se preferir):
+     sudo dpkg -i deps/*.deb                               # dependencias (offline)
+     sudo dpkg -i l42pro-tools_4.0.0_mint_amd64.deb       # Linux Mint 21/22
+     sudo dpkg -i l42pro-tools_4.0.0_debian_amd64.deb     # Debian 12/13
+
+   IMPORTANTE no modo offline: nao de duplo clique direto no .deb (o
+   gerenciador Captain/aptkit nao instala as dependencias junto). Use o
+   atalho "Instalar L42PRO FULL" ou o script instalar_l42pro_mint.sh.
+   Com internet, `sudo apt install ./l42pro-tools_4.0.0_mint_amd64.deb`
+   tambem baixa as dependencias automaticamente.
+
+   (O script instalar_linux.sh faz esses passos com validacao das
+   dependencias: sudo bash instalar_linux.sh)
+
+3. (Opcional) Para compartilhar a impressora na rede Windows:
+     sudo apt install samba
+
+O pacote depende de python3, python3-tk, python3-usb, cups, cups-client e
+avahi-daemon. python3-tk (interface grafica) e python3-usb (acesso USB)
+ja vao embutidos no instalador offline instalar_l42pro_mint.sh.
+
+O servico de fundo tambem pode ser gerenciado depois:
+     l42-servico              # reinstala/reinicia o watcher
+     l42-servico --remover    # para e remove
+
+USO
+---
+- Interface grafica:  l42-gui (menu/atalho "Utility LP42")
+- Linha de comando:   l42 --help
+- Rede (ligar/desligar/status):  l42-rede on | off | status
+- Renomear na rede:   sudo l42-renomear-rede "Novo Nome"
+- Painel de controle: l42-controle
+
+
+DESINSTALAR
+-----------
+Duplo clique em "Desinstalar Utility LP42.desktop" e digite S para
+confirmar. O script remove o pacote l42pro-tools, o driver oficial do
+CUPS, as filas, os atalhos, o servico de fundo e o compartilhamento de
+rede. As etiquetas/configuracoes (~/.config/elgin), backups
+(~/.local/state/elgin) e firmware (~/.local/share/elgin) sao preservados.
+
+Pelo terminal:
+    sudo dpkg -r l42pro-tools
+    rm -rf ~/.config/elgin ~/.local/state/elgin
+
+
+REDE / COMPARTILHAMENTO
+-----------------------
+O caminho estavel e TCP/IP RAW porta 9100. No Windows, use a impressora
+"Generic / Text Only" na porta 9100. Evite o driver USB Elgin: ele gera
+erro 0x8007023e. Scripts Windows prontos estao em windows/ (e tambem no pendrive):
+  powershell -ExecutionPolicy Bypass -File windows/instalar_impressora_rede.ps1 -Servidor <IP>
+  powershell -ExecutionPolicy Bypass -File windows/instalar_utilitario.ps1
+
+O segundo instala o utilitario oficial da Elgin (L42 Utility.exe), que
+faz firmware/calibracao e so existe para Windows. A pasta "ELGIN Utility
+L42" com o exe, as DLLs e o arquivo de idioma vai no pendrive.
+
+A fila unica "elgin" e publicada como "L42PRO FULL" via Samba e mDNS.
+Texto comum enviado pela rede e convertido automaticamente para EPL2.
+ZPL cru imprime como texto literal nesta firmware.
+
+
+LICENCA
+-------
+O codigo, os scripts e a documentacao propria deste projeto estao sob a
+licenca MIT (arquivo LICENSE). Voce pode usar, copiar, modificar,
+distribuir e contribuir, mantendo o aviso de copyright.
+
+A licenca MIT nao cobre o driver oficial Elgin, o firmware .ext4, o
+utilitario oficial L42 Utility.exe nem os pacotes .deb de terceiros.
+Mais detalhes em THIRD_PARTY_NOTICES.md.
+
+
+DIREITOS
+--------
+O driver oficial Elgin (PPD l42profull.ppd + filtro raster-zpl), o
+firmware .ext4 e o utilitario oficial L42 Utility.exe sao propriedade
+da Elgin S.A. ou de seus respectivos titulares e nao pertencem a este
+projeto. O driver e vendorizado sem modificacao apenas para instalacao
+offline; o firmware e o utilitario oficial nao sao redistribuidos.
+Mais detalhes em THIRD_PARTY_NOTICES.md e vendor/elgin-driver/LEIA-ME.md.
+
+
+FIRMWARE
+--------
+O arquivo .ext4 nao esta incluido (conteudo proprietario Elgin).
+Coloque-o em ~/.local/share/elgin/firmware/ antes de usar a aba Firmware.
+O fluxo validado: comando de 66 bytes, ACK "OK", 8960 blocos de 4096 bytes
+e terminador ^END. Firmware confirmada: V10.02.93D (36.700.160 bytes,
+SHA-256 34e55afcbd05aa46007c11d8d1ed43a3ae3bae89d659ed115325d05155e58786).
+
+
+SEM WINE
+--------
+Nao ha dependencia de Wine. Tudo roda nativamente em Python 3 + USB/CDP e
+rede TCP/IP.
+
+
+TESTES
+------
+  python3 -m pytest -q        # no host de desenvolvimento

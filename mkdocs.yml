@@ -1,0 +1,68 @@
+site_name: Elgin L42PRO FULL — Documentação
+site_description: Aplicativo elgin (CLI + GUI) e instalação da impressora no Linux e no Windows
+docs_dir: docs
+site_dir: site
+use_directory_urls: true
+
+theme:
+  name: material
+  language: pt-BR
+  font: false
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: orange
+      accent: orange
+      toggle:
+        icon: material/brightness-7
+        name: Mudar para modo escuro
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: orange
+      accent: orange
+      toggle:
+        icon: material/brightness-4
+        name: Mudar para modo claro
+  features:
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - navigation.tracking
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - toc.follow
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+      toc_depth: 3
+  - pymdownx.details
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+  - pymdownx.superfences
+
+nav:
+  - Projeto:
+      - Início: index.md
+      - Apresentação: apresentacao.md
+      - Primeiros passos:
+          - Manual de instalação: manual-instalacao.md
+          - Manual de desinstalação: manual-desinstalacao.md
+          - Instalação no Linux: instalacao-linux.md
+          - Driver oficial (arquivos locais): driver-oficial.md
+          - Manual de rede (3 máquinas): manual-rede.md
+          - Instalação no Windows: instalacao-windows.md
+      - Guia do usuário:
+          - Aplicação: aplicacao.md
+      - Referência:
+          - Firmware e protocolo: protocol.md
+          - Referência completa: referencia.md
+  - Suporte técnico:
+      - Guia rápido: suporte.md

@@ -4,6 +4,10 @@ Documentação pública do **Utility LP42**, aplicativo, CLI, driver e utilitár
 
 **Site publicado:** [diogovbortolotti.github.io/utility-lp42-docs](https://diogovbortolotti.github.io/utility-lp42-docs/)
 
+## Tags
+
+Python, Linux, Windows, Rede, MkDocs, Elgin
+
 ## O que você encontra
 
 **Instalação:** guia passo a passo para Linux e Windows, com capturas de tela e vídeos reais.

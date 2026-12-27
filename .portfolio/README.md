@@ -6,4 +6,4 @@ Documentação pública do **Utility LP42**, aplicativo, CLI, driver e utilitár
 
 ## Tags
 
-Python, Linux, Windows, CUPS, Samba, MkDocs
+Python, Markdown

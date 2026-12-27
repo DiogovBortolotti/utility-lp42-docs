@@ -6,18 +6,4 @@ Documentação pública do **Utility LP42**, aplicativo, CLI, driver e utilitár
 
 ## Tags
 
-Python, Linux, Windows, Rede, MkDocs, Elgin
-
-## O que você encontra
-
-**Instalação:** guia passo a passo para Linux e Windows, com capturas de tela e vídeos reais.
-
-**Aplicativo:** uso das telas do ELGIN Label Designer, incluindo Layout, Calibrar, Etiqueta de teste, Status, Fila de impressão e Firmware.
-
-**Rede:** configuração de CUPS/IPP, Samba, RAW 9100 e WSD para imprimir de outras máquinas.
-
-**Firmware e protocolo:** atualização de firmware e detalhes do protocolo de manutenção.
-
-**Desinstalação e suporte:** remoção completa do aplicativo, driver e compartilhamento, além de guia rápido de problemas comuns.
-
-Projeto independente, sem vínculo oficial com a Elgin. As marcas Elgin e L42PRO FULL pertencem aos seus respectivos titulares.
+Python, Linux, Windows, CUPS, Samba, MkDocs
